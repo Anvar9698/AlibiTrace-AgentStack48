@@ -19,7 +19,6 @@ from streamlit.errors import StreamlitSecretNotFoundError
 from agent_engine import (
     AIAnalysisError,
     AIConfigurationError,
-    GeminiUnavailableError,
     analyze_evidence,
     validate_contradiction_citations,
 )
@@ -178,11 +177,11 @@ def _run_investigation() -> str | None:
     else:
         try:
             analysis = analyze_evidence(st.session_state["case_id"], evidence, api_key)
-        except GeminiUnavailableError:
-            _load_demo()
-            st.session_state["gemini_unavailable"] = True
-            return None
         except (AIAnalysisError, AIConfigurationError, ValueError) as error:
+            if isinstance(error, AIAnalysisError) and getattr(error, "status_code", None) == 503:
+                _load_demo()
+                st.session_state["gemini_unavailable"] = True
+                return None
             return str(error)
         st.session_state["analysis"] = analysis
     try:

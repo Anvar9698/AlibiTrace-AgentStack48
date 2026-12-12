@@ -135,9 +135,10 @@ class AIConfigurationError(RuntimeError):
 class AIAnalysisError(RuntimeError):
     """Raised when Gemini cannot provide a valid structured analysis."""
 
-
-class GeminiUnavailableError(AIAnalysisError):
-    """Raised when Gemini is temporarily unavailable due to service capacity."""
+    def __init__(self, message: str, status_code: int | None = None) -> None:
+        """Store an optional upstream status for targeted recovery."""
+        super().__init__(message)
+        self.status_code = status_code
 
 
 def normalize_quote(text: str) -> str:
@@ -311,8 +312,9 @@ Evidence:
         )
     except errors.APIError as error:
         if error.code == 503 or error.status in (503, "503", "UNAVAILABLE"):
-            raise GeminiUnavailableError(
-                "Gemini is temporarily unavailable due to model capacity limits."
+            raise AIAnalysisError(
+                "Gemini is temporarily unavailable due to model capacity limits.",
+                status_code=503,
             ) from error
         raise AIAnalysisError(f"Gemini analysis request failed: {error}") from error
     except (OSError, TimeoutError) as error:
