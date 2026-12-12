@@ -19,6 +19,7 @@ from streamlit.errors import StreamlitSecretNotFoundError
 from agent_engine import (
     AIAnalysisError,
     AIConfigurationError,
+    GeminiUnavailableError,
     analyze_evidence,
     validate_contradiction_citations,
 )
@@ -32,6 +33,9 @@ from sandbox_runner import SandboxExecutionError, verify_timeline_in_sandbox
 
 
 SAMPLE_CASE_PATH = Path(__file__).parent / "sample_case.json"
+GEMINI_FALLBACK_MESSAGE = (
+    "Gemini is temporarily unavailable. Showing verified demo investigation results."
+)
 STATUS_OPTIONS = ["Witness", "Person of Interest", "Key Suspect", "Cleared"]
 NODE_COLORS = {
     "Person": "#60a5fa",
@@ -78,6 +82,7 @@ def _initialize_state() -> None:
         "status_overrides": {},
         "demo_mode": False,
         "analysis_stale": False,
+        "gemini_unavailable": False,
     }
     for key, value in defaults.items():
         if key not in st.session_state:
@@ -119,6 +124,7 @@ def _load_demo() -> None:
     st.session_state["status_overrides"] = {}
     st.session_state["demo_mode"] = True
     st.session_state["analysis_stale"] = False
+    st.session_state["gemini_unavailable"] = False
     st.session_state["timeline_audit"] = verify_timeline_in_sandbox(
         analysis.timeline_events,
         api_key=_sandcovery_api_key(),
@@ -148,6 +154,7 @@ def _add_evidence(item: EvidenceItem) -> bool:
     st.session_state["evidence"] = evidence
     st.session_state["analysis_stale"] = True
     st.session_state["demo_mode"] = False
+    st.session_state["gemini_unavailable"] = False
     return True
 
 
@@ -155,6 +162,7 @@ def _run_investigation() -> str | None:
     """Analyze evidence, or re-audit the loaded demo when no API key is set."""
     evidence: list[EvidenceItem] = st.session_state["evidence"]
     api_key = _gemini_api_key()
+    st.session_state["gemini_unavailable"] = False
     if st.session_state["demo_mode"] and not api_key and not st.session_state["analysis_stale"]:
         analysis: CaseAnalysisUpdate = st.session_state["analysis"]
         evidence_by_id = {item.source_id: item for item in evidence}
@@ -170,6 +178,10 @@ def _run_investigation() -> str | None:
     else:
         try:
             analysis = analyze_evidence(st.session_state["case_id"], evidence, api_key)
+        except GeminiUnavailableError:
+            _load_demo()
+            st.session_state["gemini_unavailable"] = True
+            return None
         except (AIAnalysisError, AIConfigurationError, ValueError) as error:
             return str(error)
         st.session_state["analysis"] = analysis
@@ -181,6 +193,7 @@ def _run_investigation() -> str | None:
     except SandboxExecutionError as error:
         return str(error)
     st.session_state["analysis_stale"] = False
+    st.session_state["gemini_unavailable"] = False
     return None
 
 
@@ -812,8 +825,10 @@ def main() -> None:
                 message = _run_investigation()
             if message:
                 st.error(message)
-            else:
+            elif not st.session_state["gemini_unavailable"]:
                 st.success("Investigation update is ready for human review.")
+        if st.session_state["gemini_unavailable"]:
+            st.warning(GEMINI_FALLBACK_MESSAGE)
         if st.session_state["analysis_stale"]:
             st.warning("New evidence has been added. Rerun the investigation to include it.")
 

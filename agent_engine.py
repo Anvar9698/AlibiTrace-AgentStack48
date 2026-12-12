@@ -136,6 +136,10 @@ class AIAnalysisError(RuntimeError):
     """Raised when Gemini cannot provide a valid structured analysis."""
 
 
+class GeminiUnavailableError(AIAnalysisError):
+    """Raised when Gemini is temporarily unavailable due to service capacity."""
+
+
 def normalize_quote(text: str) -> str:
     """Normalize whitespace and punctuation for deterministic quote matching."""
     import unicodedata
@@ -305,7 +309,13 @@ Evidence:
                 temperature=0,
             ),
         )
-    except (errors.APIError, OSError, TimeoutError) as error:
+    except errors.APIError as error:
+        if error.code == 503 or error.status in (503, "503", "UNAVAILABLE"):
+            raise GeminiUnavailableError(
+                "Gemini is temporarily unavailable due to model capacity limits."
+            ) from error
+        raise AIAnalysisError(f"Gemini analysis request failed: {error}") from error
+    except (OSError, TimeoutError) as error:
         raise AIAnalysisError(f"Gemini analysis request failed: {error}") from error
     finally:
         client.close()
