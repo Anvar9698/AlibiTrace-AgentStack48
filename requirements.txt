@@ -1,0 +1,9 @@
+streamlit>=1.68
+fastapi>=0.115
+fastmcp>=2.12,<5
+google-genai>=1.0
+pydantic>=2.7,<3
+networkx>=3.2
+plotly>=5.24
+python-dotenv>=1.0
+uvicorn>=0.30

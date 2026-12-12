@@ -1,0 +1,168 @@
+{
+  "case_id": "409",
+  "title": "Meridian BioLabs Prototype Theft",
+  "summary": "A prototype component was reported missing after an evening shift. This demonstration organizes statements and access records without drawing a final conclusion.",
+  "evidence": [
+    {
+      "source_id": "EV-001",
+      "source_type": "Interview transcript",
+      "filename": "nora_vale_interview.txt",
+      "uploaded_at": "2025-03-15T09:00:00+00:00",
+      "uploaded_by": "Demo investigator",
+      "sha256": "ff294ad83b3ea23c14e873c78e3897896a173a06627fa7ef7cfba20a14b1a1c7",
+      "content": "Interview statement — Nora Vale (recorded 2025-03-14)\nNora Vale: \"At 9:15 PM on March 14, I was in the north archive reviewing the prototype inventory.\"\nNora Vale: \"I left the laboratory at 8:40 PM.\""
+    },
+    {
+      "source_id": "EV-002",
+      "source_type": "Access log",
+      "filename": "loading_dock_access_log.txt",
+      "uploaded_at": "2025-03-15T09:05:00+00:00",
+      "uploaded_by": "Demo investigator",
+      "sha256": "e137e8b0239b032443c3416fbe7cb5c84af038db4699deb682fa2d5032aea279",
+      "content": "Meridian BioLabs loading dock access log — 2025-03-14\nAt 9:15 PM on March 14, Nora Vale's badge registered at the loading dock.\nElian Cross: \"I was at the front desk from 9:00 PM through 9:30 PM.\""
+    },
+    {
+      "source_id": "EV-003",
+      "source_type": "Witness statement",
+      "filename": "mira_sen_witness_statement.txt",
+      "uploaded_at": "2025-03-15T09:10:00+00:00",
+      "uploaded_by": "Demo investigator",
+      "sha256": "26d0870061b39bd07a590237f09f7f5b14b28a45ae56897ea9337b7ab355d543",
+      "content": "Witness statement — Mira Sen (recorded 2025-03-15)\nMira Sen: \"I saw Elian Cross near the loading dock around 10 PM.\"\nMira Sen (follow-up): \"It may have been closer to 10:30 PM; I did not check a clock.\"\nThe intake camera time was not recorded."
+    }
+  ],
+  "analysis": {
+    "case_id": "409",
+    "entities": [
+      {"name": "Nora Vale", "entity_type": "Person", "source_id": "EV-001"},
+      {"name": "Elian Cross", "entity_type": "Person", "source_id": "EV-002"},
+      {"name": "Mira Sen", "entity_type": "Person", "source_id": "EV-003"},
+      {"name": "north archive", "entity_type": "Location", "source_id": "EV-001"},
+      {"name": "loading dock", "entity_type": "Location", "source_id": "EV-002"},
+      {"name": "front desk", "entity_type": "Location", "source_id": "EV-002"}
+    ],
+    "timeline_events": [
+      {
+        "actor": "Nora Vale",
+        "time": "2025-03-14 21:15",
+        "location": "north archive",
+        "source_id": "EV-001"
+      },
+      {
+        "actor": "Nora Vale",
+        "time": "2025-03-14 21:15",
+        "location": "loading dock",
+        "source_id": "EV-002"
+      },
+      {
+        "actor": "Elian Cross",
+        "time": "2025-03-14 21:00 through 2025-03-14 21:30",
+        "location": "front desk",
+        "source_id": "EV-002"
+      },
+      {
+        "actor": "Mira Sen",
+        "time": "Unknown",
+        "location": "loading dock",
+        "source_id": "EV-003"
+      }
+    ],
+    "suspect_dossiers": [
+      {
+        "suspect_id": "PERSON-NORA-VALE",
+        "name": "Nora Vale",
+        "status": "Key Suspect",
+        "known_statements": [
+          "At 9:15 PM on March 14, I was in the north archive reviewing the prototype inventory.",
+          "I left the laboratory at 8:40 PM."
+        ],
+        "statement_changes": [],
+        "timeline": [],
+        "uncertainties": ["The access record and the interview statement require review in context."],
+        "recommended_follow_up_questions": [
+          "What records or details could help establish your location at 9:15 PM?",
+          "Can you describe how you remember the time you left the laboratory?"
+        ],
+        "sources_used": ["EV-001", "EV-002"]
+      },
+      {
+        "suspect_id": "PERSON-ELIAN-CROSS",
+        "name": "Elian Cross",
+        "status": "Person of Interest",
+        "known_statements": [
+          "I was at the front desk from 9:00 PM through 9:30 PM."
+        ],
+        "statement_changes": [],
+        "timeline": [],
+        "uncertainties": ["No independent front desk record is included in this sample."],
+        "recommended_follow_up_questions": [
+          "What records could help confirm the front desk coverage period?",
+          "What do you recall about activity near the loading dock that evening?"
+        ],
+        "sources_used": ["EV-002", "EV-003"]
+      },
+      {
+        "suspect_id": "PERSON-MIRA-SEN",
+        "name": "Mira Sen",
+        "status": "Witness",
+        "known_statements": [
+          "I saw Elian Cross near the loading dock around 10 PM.",
+          "It may have been closer to 10:30 PM; I did not check a clock."
+        ],
+        "statement_changes": [
+          "The estimated time varies between around 10 PM and around 10:30 PM."
+        ],
+        "timeline": [],
+        "uncertainties": ["The witness described an approximate time rather than a clock-checked time."],
+        "recommended_follow_up_questions": [
+          "What events help you place the observation in time?",
+          "Is there anything that could help narrow the time without relying on a clock reading?"
+        ],
+        "sources_used": ["EV-003"]
+      }
+    ],
+    "statement_changes": [
+      {
+        "person_name": "Mira Sen",
+        "earlier_statement": "I saw Elian Cross near the loading dock around 10 PM.",
+        "later_statement": "It may have been closer to 10:30 PM; I did not check a clock.",
+        "source_ids": ["EV-003"],
+        "uncertainties": ["Both times are estimates; the statement does not establish an exact time."]
+      }
+    ],
+    "follow_up_questions": [
+      "What records could independently clarify the locations and times described?",
+      "Are there additional records documenting the intake camera time?"
+    ],
+    "contradictions": [
+      {
+        "contradiction_id": "CON-409-001",
+        "claim_quote": "At 9:15 PM on March 14, I was in the north archive reviewing the prototype inventory.",
+        "contradicting_fact": "At 9:15 PM on March 14, Nora Vale's badge registered at the loading dock.",
+        "source_id": "EV-001",
+        "contradicting_source_id": "EV-002",
+        "verification_status": "Verified Citation",
+        "review_status": "Pending Review",
+        "explanation": "The statements place Nora Vale at different locations at the same stated time; records alone do not establish which account is accurate.",
+        "confidence": {
+          "citation_verified": true,
+          "timeline_verified": false,
+          "human_reviewed": false,
+          "confidence_reason": "Both quotations are present in their cited source documents; investigator review is still required."
+        },
+        "sources_used": ["EV-001", "EV-002"],
+        "uncertainties": ["The badge record and statement have not been independently authenticated."]
+      }
+    ],
+    "sources_used": ["EV-001", "EV-002", "EV-003"],
+    "uncertainties": [
+      "The sample documents are illustrative and do not establish a final account.",
+      "The intake camera time is not recorded."
+    ],
+    "missing_information_and_uncertainties": [
+      "No timestamp available for the intake camera record.",
+      "Mira Sen's observation time is approximate.",
+      "Additional records are needed to assess the reported locations."
+    ]
+  }
+}
