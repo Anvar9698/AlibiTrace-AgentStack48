@@ -1,0 +1,52 @@
+{
+  "name": "AlibiTrace",
+  "description": "A human-in-the-loop forensic investigation assistant that organizes evidence, checks citations, audits explicitly stated timelines, and surfaces questions for investigators.",
+  "purpose": "Support detectives, fraud auditors, investigative journalists, and compliance investigators with source-grounded evidence organization while leaving all review decisions to humans.",
+  "version": "1.0.0",
+  "endpoints": {
+    "manifest": "/.well-known/agent.json",
+    "health": "/health",
+    "fastapi_base": "http://localhost:8000",
+    "mcp_streamable_http": "http://localhost:8001/mcp"
+  },
+  "mcp_tools": [
+    {
+      "name": "ingest_evidence",
+      "purpose": "Store evidence text with source metadata and a SHA256 digest."
+    },
+    {
+      "name": "get_case_overview",
+      "purpose": "Read evidence provenance and structured case analysis."
+    },
+    {
+      "name": "get_suspect_dossier",
+      "purpose": "Read one person's source-linked dossier and allowed investigator-managed status."
+    },
+    {
+      "name": "verify_timeline_in_sandbox",
+      "purpose": "Run deterministic timeline checks in an isolated local subprocess."
+    },
+    {
+      "name": "get_contradictions",
+      "purpose": "List citation-checked contradiction candidates and review states."
+    },
+    {
+      "name": "get_relationship_graph",
+      "purpose": "Read explainable weighted relationships between people, events, places, and sources."
+    }
+  ],
+  "safety_guardrails": [
+    "The system does not decide a person's guilt or innocence and does not predict legal outcomes.",
+    "Allowed person statuses are Witness, Person of Interest, Key Suspect, and Cleared.",
+    "Every contradiction is citation-checked and remains Pending Review until an investigator chooses Verify Finding or Dismiss.",
+    "A missing or mismatched citation is shown as Unverified Citation — Check Source and is never presented as verified fact.",
+    "The language model extracts stated timeline values only; Python performs all time parsing and conflict checks.",
+    "Unknown values and missing information remain explicit; the system does not fill them by guessing."
+  ],
+  "human_in_the_loop_workflow": [
+    "An investigator uploads or enters evidence and reviews its provenance.",
+    "Structured analysis proposes source-linked events, dossiers, questions, and contradiction candidates.",
+    "Citation and timeline checks show evidence and uncertainty without deciding which account is correct.",
+    "An investigator must explicitly choose Verify Finding or Dismiss for each contradiction."
+  ]
+}
