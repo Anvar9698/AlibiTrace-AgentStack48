@@ -31,6 +31,42 @@
 
 > **Elevator pitch:** AlibiTrace is a human-supervised investigation agent that turns interviews, witness statements, and records into a navigable case board. Gemini structures source-grounded material; deterministic Python checks citations and timelines; MCP makes investigation tools available to agents. AlibiTrace surfaces uncertainty and questions—not verdicts—and leaves every review decision to an investigator.
 
+## Live Demo
+
+[Launch AlibiTrace](https://alibitrace-agentstack48.streamlit.app)
+
+## Screenshot Gallery
+
+### Dashboard Overview
+
+![AlibiTrace dashboard overview showing the Case 409 KPI cards and dark-blue investigation workspace](docs/screenshots/dashboard-overview.png)
+
+The case landing view summarizes evidence, people, contradictions, and timeline status at a glance.
+
+### Investigation Board
+
+![AlibiTrace investigation board with evidence intake, relationship graph, and contradiction review queue](docs/screenshots/investigation-board.png)
+
+Explore source-linked relationships alongside evidence intake and findings awaiting investigator review.
+
+### Human Review Workflow
+
+![AlibiTrace contradiction card with source quotations and Verify Finding or Dismiss actions](docs/screenshots/human-review-workflow.png)
+
+Compare both cited passages and explicitly verify or dismiss a finding; candidates remain pending until reviewed.
+
+### Suspect Dossier
+
+![AlibiTrace expanded suspect dossier showing status, statements, statement changes, and timeline entries](docs/screenshots/suspect-dossier.png)
+
+Review an investigator-managed status, known statements, changes, and source-linked timeline details.
+
+### Timeline and Uncertainties
+
+![AlibiTrace timeline table with stated times, locations, sources, and missing-information notes](docs/screenshots/timeline-and-uncertainties.png)
+
+Inspect source-stated times and locations together with explicit unknowns and missing information.
+
 ## Problem
 
 Investigators spend valuable time manually comparing interviews, witness statements, access logs, audit records, and incident reports. Relevant details can be spread across formats, timestamps may be incomplete, accounts may change, and a promising discrepancy can be difficult to trace back to the original source.
@@ -238,16 +274,7 @@ The included case is illustrative; its records do not establish which account is
 
 ## Screenshots
 
-Add current dashboard captures at the paths below to complete the visual submission gallery:
-
-| Preview | Screenshot |
-|---|---|
-| **Dashboard overview** — case KPIs, investigation board, and evidence intake. | `docs/dashboard-overview.png` |
-| **Contradiction review** — source quotes, citation state, and investigator actions. | `docs/contradiction-review.png` |
-| **Suspect dossiers** — statements, timeline, uncertainties, and follow-up questions. | `docs/suspect-dossiers.png` |
-| **Timeline audit** — deterministic status, conflicts, and unknown-time warnings. | `docs/timeline-audit.png` |
-
-Screenshot placeholders are listed for the submission; capture the running dashboard and save the images at these locations when preparing the final gallery.
+The [Screenshot Gallery](#screenshot-gallery) above contains five captures from the running demo.
 
 ## Repository Structure
 
@@ -270,7 +297,11 @@ Screenshot placeholders are listed for the submission; capture the running dashb
 ├── sandbox_runner.py
 ├── docs/
 │   └── screenshots/
-│       └── cityshield-dashboard.png
+│       ├── dashboard-overview.png
+│       ├── human-review-workflow.png
+│       ├── investigation-board.png
+│       ├── suspect-dossier.png
+│       └── timeline-and-uncertainties.png
 └── frontend/
     ├── package.json
     └── src/
